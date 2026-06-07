@@ -1,4 +1,4 @@
-import { Rocket, ShieldCheck, TrendingUp, PieChart } from 'lucide-react'
+import { Rocket, ShieldCheck, TrendingUp, PieChart, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export function Welcome() {
@@ -7,74 +7,86 @@ export function Welcome() {
       title: "Smart Financial Pilot",
       desc: "Get personalized guidance on short and long-term financial decisions.",
       icon: Rocket,
-      color: "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
+      color: "text-[#007AFF] bg-blue-50 dark:bg-blue-900/10"
     },
     {
-      title: "Data-Driven Insights",
-      desc: "Leverage open data and your personal metrics for accurate forecasting.",
+      title: "Rent vs Buy Analysis",
+      desc: "Real-time comparison of home ownership vs market investment based on SP500 history.",
       icon: TrendingUp,
-      color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400"
+      color: "text-[#32D74B] bg-emerald-50 dark:bg-emerald-900/10"
     },
     {
       title: "Secure & Private",
       desc: "Your financial data stays protected with industry-standard encryption.",
       icon: ShieldCheck,
-      color: "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400"
+      color: "text-[#5856D6] bg-indigo-50 dark:bg-indigo-900/10"
     },
     {
       title: "Long-term Planning",
       desc: "Map out your 3, 5, and 10-year goals and see if they're on track.",
       icon: PieChart,
-      color: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400"
+      color: "text-[#FF9500] bg-orange-50 dark:bg-orange-900/10"
     }
   ]
 
   return (
-    <div className="space-y-12 py-6">
-      <div className="text-center max-w-2xl mx-auto space-y-4">
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-          Navigate Your Financial Future
+    <div className="space-y-20 py-10">
+      <div className="text-center max-w-3xl mx-auto space-y-6">
+        <h1 className="text-5xl font-bold tracking-tight text-[#1d1d1f] dark:text-white sm:text-6xl">
+          Navigate your financial <span className="text-[#007AFF]">future.</span>
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400">
-          FinAgent helps you pilot your financial decisions with AI-powered guidance tailored to your personal goals and data.
+        <p className="text-xl text-[#86868b] leading-relaxed">
+          FinAgent helps you pilot your financial decisions with intelligence tailored to your personal goals and market data.
         </p>
-        <div className="pt-4">
+        <div className="pt-6 flex justify-center gap-4">
+          <Link
+            to="/rent-vs-buy"
+            className="apple-button apple-button-primary px-8 py-4 text-lg shadow-xl shadow-blue-500/20"
+          >
+            Start Analyzing
+          </Link>
           <Link
             to="/profile"
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all"
+            className="apple-button bg-gray-100 dark:bg-white/5 text-[#1d1d1f] dark:text-white px-8 py-4 text-lg hover:bg-gray-200 dark:hover:bg-white/10"
           >
-            Start Your Financial Journey
+            Set Up Profile
           </Link>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {features.map((f, i) => (
-          <div key={i} className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
-            <div className={`inline-flex p-3 rounded-lg ${f.color} mb-4`}>
-              <f.icon className="w-6 h-6" />
+          <div key={i} className="apple-card p-10 flex flex-col items-start gap-6 transition-all hover:scale-[1.02] cursor-default">
+            <div className={`p-4 rounded-2xl ${f.color}`}>
+              <f.icon className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold mb-2">{f.title}</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-              {f.desc}
-            </p>
+            <div className="space-y-2">
+              <h3 className="text-2xl font-bold">{f.title}</h3>
+              <p className="text-[#86868b] leading-relaxed">
+                {f.desc}
+              </p>
+            </div>
           </div>
         ))}
       </div>
 
-      <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-2xl p-8 border border-emerald-100 dark:border-emerald-800/50">
-        <div className="flex flex-col md:flex-row items-center gap-8">
-          <div className="flex-1 space-y-4">
-            <h2 className="text-2xl font-bold text-emerald-900 dark:text-emerald-300">Ready to make a big decision?</h2>
-            <p className="text-emerald-700 dark:text-emerald-400/80">
+      <div className="apple-card p-12 bg-gradient-to-br from-[#1d1d1f] to-[#424245] dark:from-[#1c1c1e] dark:to-[#2c2c2e] text-white border-none shadow-2xl relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-20 opacity-10 group-hover:scale-110 transition-transform duration-700">
+          <Rocket className="w-64 h-64" />
+        </div>
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-12">
+          <div className="flex-1 space-y-6">
+            <h2 className="text-3xl font-bold">Ready to make a big decision?</h2>
+            <p className="text-gray-300 text-lg leading-relaxed">
               Whether you're buying a home, planning for retirement, or starting a business, FinAgent provides the data-backed confidence you need.
             </p>
           </div>
           <Link 
             to="/pilot" 
-            className="bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors whitespace-nowrap"
+            className="apple-button bg-white text-black px-10 py-4 text-lg font-bold hover:bg-gray-100 flex items-center gap-2"
           >
             Ask Agent Now
+            <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </div>

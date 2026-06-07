@@ -1,6 +1,5 @@
-import { ReactNode } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { Wallet, Home, User, Target, BrainCircuit, Activity } from 'lucide-react'
+import { Wallet, Home, User, Target, BrainCircuit, Activity, Calculator } from 'lucide-react'
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
@@ -13,49 +12,54 @@ export function Layout() {
     { name: 'Welcome', href: '/', icon: Home },
     { name: 'Profile', href: '/profile', icon: User },
     { name: 'Goals', href: '/goals', icon: Target },
+    { name: 'Rent vs Buy', href: '/rent-vs-buy', icon: Calculator },
     { name: 'Pilot', href: '/pilot', icon: BrainCircuit },
     { name: 'Guidance', href: '/guidance', icon: Activity },
   ]
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans">
+    <div className="flex h-screen bg-[#f5f5f7] dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7]">
       {/* Sidebar */}
-      <aside className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col">
-        <div className="p-6 flex items-center gap-3">
-          <div className="bg-emerald-500 p-2 rounded-lg">
+      <aside className="w-64 bg-white/80 dark:bg-[#1c1c1e]/80 backdrop-blur-xl border-r border-gray-200/50 dark:border-white/5 flex flex-col">
+        <div className="p-8 flex items-center gap-3">
+          <div className="bg-[#007AFF] p-2 rounded-xl shadow-lg shadow-blue-500/20">
             <Wallet className="w-6 h-6 text-white" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight">FinAgent</h1>
+          <h1 className="text-xl font-semibold tracking-tight">FinAgent</h1>
         </div>
         
-        <nav className="flex-1 px-4 space-y-1 mt-4">
+        <nav className="flex-1 px-4 space-y-1">
           {navItems.map((item) => (
             <NavLink
               key={item.name}
               to={item.href}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  "flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200",
                   isActive 
-                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
-                    : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+                    ? "bg-[#007AFF] text-white shadow-md shadow-blue-500/20"
+                    : "text-[#86868b] hover:bg-gray-100 dark:hover:bg-white/5 hover:text-[#1d1d1f] dark:hover:text-white"
                 )
               }
             >
-              <item.icon className="w-4 h-4" />
-              {item.name}
+              {({ isActive }) => (
+                <>
+                  <item.icon className={cn("w-5 h-5", isActive ? "text-white" : "text-gray-400")} />
+                  {item.name}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
         
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-          <div className="bg-gray-50 dark:bg-gray-700/50 p-3 rounded-lg flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-bold text-xs">
+        <div className="p-6 border-t border-gray-200/50 dark:border-white/5">
+          <div className="bg-gray-50 dark:bg-white/5 p-4 rounded-2xl flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#007AFF] to-[#5856D6] flex items-center justify-center text-white font-bold text-sm shadow-inner">
               JD
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-semibold truncate">John Doe</p>
-              <p className="text-[10px] text-gray-500 truncate">Premium Member</p>
+              <p className="text-sm font-semibold truncate">John Doe</p>
+              <p className="text-xs text-[#86868b] truncate">Premium Member</p>
             </div>
           </div>
         </div>
@@ -63,17 +67,17 @@ export function Layout() {
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col overflow-hidden">
-        <header className="h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-8">
-          <h2 className="text-lg font-semibold">Financial Decision Pilot</h2>
+        <header className="h-20 bg-white/80 dark:bg-[#1c1c1e]/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-white/5 flex items-center justify-between px-10">
+          <h2 className="text-xl font-semibold tracking-tight">Financial Intelligence</h2>
           <div className="flex items-center gap-4">
-            <button className="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-md font-medium transition-colors">
+            <button className="apple-button apple-button-primary shadow-lg shadow-blue-500/20">
               Get AI Advice
             </button>
           </div>
         </header>
         
-        <div className="flex-1 overflow-y-auto p-8">
-          <div className="max-w-4xl mx-auto">
+        <div className="flex-1 overflow-y-auto p-10">
+          <div className="max-w-[1600px] mx-auto">
             <Outlet />
           </div>
         </div>

@@ -5,6 +5,7 @@ import { Profile } from './pages/Profile'
 import { Goals } from './pages/Goals'
 import { Pilot } from './pages/Pilot'
 import { Guidance } from './pages/Guidance'
+import { RentVsBuy } from './pages/RentVsBuy'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route index element={<Welcome />} />
           <Route path="profile" element={<Profile />} />
           <Route path="goals" element={<Goals />} />
+          <Route path="rent-vs-buy" element={<RentVsBuy />} />
           <Route path="pilot" element={<Pilot />} />
           <Route path="guidance" element={<Guidance />} />
         </Route>

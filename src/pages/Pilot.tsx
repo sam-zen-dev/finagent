@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { BrainCircuit, Send, ArrowRight, MessageCircleQuestion, Database } from 'lucide-react'
 
 export function Pilot() {
-  const [messages, setMessages] = useState([
+  const [inputValue, setInputValue] = useState('')
+  const [messages, setMessages] = useState<{role: string, content: string, options?: string[]}[]>([
     {
       role: 'agent',
       content: "Hello! I'm your Financial Pilot. I've looked at your profile and goals. To help you with your next decision, I have a few questions. Are you considering a specific major purchase or investment right now?",
@@ -10,35 +11,50 @@ export function Pilot() {
     }
   ])
 
+  const handleSend = () => {
+    if (!inputValue.trim()) return
+    setMessages([...messages, { role: 'user', content: inputValue }])
+    setInputValue('')
+    
+    // Simulate agent response
+    setTimeout(() => {
+      setMessages(prev => [...prev, { 
+        role: 'agent', 
+        content: "That's a great goal! I'll analyze the current market trends and your financial data to provide tailored advice." 
+      }])
+    }, 1000)
+  }
+
   return (
-    <div className="flex flex-col h-[calc(100vh-12rem)] space-y-6">
-      <div className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-700 pb-5">
-        <div className="p-2 bg-emerald-100 dark:bg-emerald-900 rounded-lg">
-          <BrainCircuit className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+    <div className="flex flex-col h-[calc(100vh-14rem)] space-y-8">
+      <div className="flex items-center gap-4 border-b border-gray-200/50 dark:border-white/5 pb-8">
+        <div className="p-3 bg-[#007AFF] rounded-2xl shadow-lg shadow-blue-500/20">
+          <BrainCircuit className="w-8 h-8 text-white" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold">Decision Pilot</h2>
-          <p className="text-sm text-gray-500">Interactive guidance based on your financial data.</p>
+          <h2 className="text-3xl font-bold tracking-tight">Decision Pilot</h2>
+          <p className="text-[#86868b]">Interactive intelligence based on your unique data.</p>
         </div>
       </div>
 
-      <div className="flex-1 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden flex flex-col">
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+      <div className="flex-1 apple-card flex flex-col overflow-hidden">
+        <div className="flex-1 overflow-y-auto p-10 space-y-8">
           {messages.map((m, i) => (
             <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[80%] rounded-2xl p-4 ${
+              <div className={`max-w-[75%] rounded-3xl p-6 ${
                 m.role === 'user' 
-                ? 'bg-emerald-600 text-white rounded-tr-none' 
-                : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-tl-none'
+                ? 'bg-[#007AFF] text-white rounded-tr-none' 
+                : 'bg-[#f5f5f7] dark:bg-white/5 text-[#1d1d1f] dark:text-[#f5f5f7] rounded-tl-none'
               }`}>
-                <p className="text-sm leading-relaxed">{m.content}</p>
+                <p className="text-base leading-relaxed">{m.content}</p>
                 
                 {m.options && (
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-6 flex flex-wrap gap-3">
                     {m.options.map((opt) => (
                       <button 
                         key={opt}
-                        className="px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-full text-xs font-semibold hover:border-emerald-500 transition-colors"
+                        onClick={() => setInputValue(opt)}
+                        className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200/50 dark:border-white/10 rounded-full text-sm font-semibold hover:border-[#007AFF] transition-all hover:scale-105 active:scale-95 shadow-sm"
                       >
                         {opt}
                       </button>
@@ -50,44 +66,48 @@ export function Pilot() {
           ))}
         </div>
 
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
-          <div className="relative">
+        <div className="p-6 border-t border-gray-200/50 dark:border-white/5 bg-[#f5f5f7]/50 dark:bg-white/5">
+          <div className="relative flex items-center gap-4">
             <input 
               type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleSend()}
               placeholder="Type your answer or ask a question..."
-              className="w-full pl-4 pr-12 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+              className="apple-input flex-1 pr-16"
             />
-            <button className="absolute right-2 top-2 p-1.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors">
-              <Send size={18} />
+            <button 
+              onClick={handleSend}
+              className="absolute right-2 p-2 bg-[#007AFF] text-white rounded-xl hover:bg-[#0071e3] transition-colors shadow-lg shadow-blue-500/20"
+            >
+              <Send size={20} />
             </button>
           </div>
           
-          <div className="mt-3 flex items-center justify-between text-[10px] text-gray-500 font-medium">
-            <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1">
-                <Database size={10} />
-                Open Data Access: <span className="text-emerald-500">Connected</span>
+          <div className="mt-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">
+            <div className="flex items-center gap-3">
+              <span className="flex items-center gap-1.5">
+                <Database size={12} className="text-[#32D74B]" />
+                Live Data Feed: <span className="text-[#32D74B]">Active</span>
               </span>
             </div>
-            <div className="flex items-center gap-3">
-              <button className="hover:text-emerald-500 flex items-center gap-1 transition-colors">
-                <MessageCircleQuestion size={10} />
-                How this works?
-              </button>
-            </div>
+            <button className="hover:text-[#007AFF] flex items-center gap-1.5 transition-colors">
+              <MessageCircleQuestion size={12} />
+              AI Ethics & Privacy
+            </button>
           </div>
         </div>
       </div>
       
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800/50 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
-          <p className="text-sm text-blue-800 dark:text-blue-300 font-medium">
-            Based on current market trends and your goals, I recommend reviewing your 5-year plan.
+      <div className="bg-[#007AFF]/10 dark:bg-blue-500/10 p-6 rounded-2xl border border-[#007AFF]/20 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#007AFF] animate-pulse"></div>
+          <p className="text-sm text-[#007AFF] dark:text-[#007AFF] font-bold">
+            Insight: Current S&P 500 performance suggests maintaining your long-term position.
           </p>
         </div>
-        <button className="text-blue-600 dark:text-blue-400 text-xs font-bold hover:underline flex items-center gap-1">
-          View Guidance <ArrowRight size={14} />
+        <button className="text-[#007AFF] text-xs font-bold hover:underline flex items-center gap-1.5">
+          Deep Dive Analysis <ArrowRight size={14} />
         </button>
       </div>
     </div>
